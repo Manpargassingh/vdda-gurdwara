@@ -15,7 +15,7 @@ export function SiteHeader() {
       <Link href="/" className="brand" aria-label="Gurdwara homepage">
         <span className="brand-mark" aria-hidden="true">ੴ</span>
         <span>
-          <strong>Gurdwara Charan Kanwal Sahib</strong>
+          <strong>Gurdwara Charan Kanwal Sahib Patshahi Chhevin</strong>
           <small>Basti Sheikh · Jalandhar City</small>
         </span>
       </Link>

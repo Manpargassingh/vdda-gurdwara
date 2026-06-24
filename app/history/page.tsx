@@ -23,7 +23,7 @@ export default function HistoryPage() {
         <div>
           <h1>History & About Us</h1>
           <p>
-            The soul of Gurdwara Charan Kanwal Sahib: sacred history, Sikhi
+            The soul of Gurdwara Charan Kanwal Sahib Patshahi Chhevin: sacred history, Sikhi
             values, and the sewadars who care for the asthaan.
           </p>
         </div>
@@ -36,7 +36,7 @@ export default function HistoryPage() {
             <h2>The Sacred History</h2>
           </div>
           <p>
-            Gurdwara Charan Kanwal Sahib is situated in the Basti Sheikh area of
+            Gurdwara Charan Kanwal Sahib Patshahi Chhevin is situated in the Basti Sheikh area of
             Jalandhar City. The asthaan is related to Sri Guru Hargobind Sahib
             Ji, who visited this place after accepting the request of Sheikh
             Darvesh.

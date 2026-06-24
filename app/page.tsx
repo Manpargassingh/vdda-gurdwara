@@ -16,14 +16,14 @@ export default function HomePage() {
       <section id="home" className="hero">
         <Image
           src="/images/hero-generated.png"
-          alt="Gurdwara Charan Kanwal Sahib architecture"
+          alt="Gurdwara Charan Kanwal Sahib Patshahi Chhevin architecture"
           fill
           priority
           className="hero-image"
         />
         <div className="hero-scrim" />
         <LiquidGlassCard className="hero-content hero-glass" blurIntensity="lg" shadowIntensity="lg">
-          <h1>Welcome to Gurdwara Charan Kanwal Sahib</h1>
+          <h1>Welcome to Gurdwara Charan Kanwal Sahib Patshahi Chhevin</h1>
           <p>
             A sacred asthaan in Basti Sheikh, Jalandhar City, connected with Sri
             Guru Hargobind Sahib Ji and the devotion of Sheikh Darvesh.

@@ -19,12 +19,12 @@ const gurmukhi = Noto_Serif_Gurmukhi({
 });
 
 export const metadata: Metadata = {
-  title: "Gurdwara Charan Kanwal Sahib, Jalandhar",
+  title: "Gurdwara Charan Kanwal Sahib Patshahi Chhevin, Jalandhar",
   description:
-    "Website for Gurdwara Shri Charan Kanwal Sahib in Basti Sheikh, Jalandhar City, related to Sri Guru Hargobind Sahib Ji.",
+    "Website for Gurdwara Charan Kanwal Sahib Patshahi Chhevin in Basti Sheikh, Jalandhar City, related to Sri Guru Hargobind Sahib Ji.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   openGraph: {
-    title: "Gurdwara Charan Kanwal Sahib, Jalandhar",
+    title: "Gurdwara Charan Kanwal Sahib Patshahi Chhevin, Jalandhar",
     description:
       "A peaceful digital home for sangat, visitors, daily Hukamnama, events, bookings, and seva in Basti Sheikh, Jalandhar City.",
     images: ["/images/homepage-concept.png"]
