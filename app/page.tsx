@@ -10,9 +10,15 @@ import {
 import { LiquidGlassCard } from "@/components/ui/liquid-glass";
 import { RelatedLinks } from "@/components/related-links";
 import { PageCTA } from "@/components/page-cta";
-import { events, quickActions, schedule } from "@/lib/site-data";
+import { getScheduleTuples } from "@/lib/content";
+import { events, quickActions } from "@/lib/site-data";
 
-export default function HomePage() {
+// Keep the Hukamnama and schedule preview fresh with admin updates.
+export const revalidate = 60;
+
+export default async function HomePage() {
+  const schedule = await getScheduleTuples();
+
   return (
     <main>
       <section id="home" className="hero">

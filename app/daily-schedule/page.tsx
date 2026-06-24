@@ -3,9 +3,15 @@ import { HukamnamaCard } from "@/components/hukamnama-card";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { RelatedLinks } from "@/components/related-links";
 import { PageCTA } from "@/components/page-cta";
-import { maryadaRows, schedule, visitorGuidelines } from "@/lib/site-data";
+import { getLangarInfo, getScheduleTuples } from "@/lib/content";
+import { maryadaRows, visitorGuidelines } from "@/lib/site-data";
 
-export default function DailySchedulePage() {
+// Refresh admin-managed content (Hukamnama, schedule, langar notice) often.
+export const revalidate = 60;
+
+export default async function DailySchedulePage() {
+  const [schedule, langarInfo] = await Promise.all([getScheduleTuples(), getLangarInfo()]);
+
   return (
     <main>
       <section className="page-hero">
@@ -47,10 +53,7 @@ export default function DailySchedulePage() {
             <Soup aria-hidden="true" />
             <h2>Langar Information</h2>
           </div>
-          <p>
-            Langar is free and open to all. Operating hours and special
-            Gurpurab timings should be maintained by the committee from the CMS.
-          </p>
+          <p>{langarInfo}</p>
           <ul className="check-list">
             {visitorGuidelines.map((item) => (
               <li key={item}>{item}</li>

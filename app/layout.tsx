@@ -3,6 +3,7 @@ import { Inter, Noto_Serif_Gurmukhi } from "next/font/google";
 import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { HideOnAdmin } from "@/components/chrome-guard";
 import "./globals.css";
 
 const inter = Inter({
@@ -68,9 +69,13 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <SmoothScrollProvider>
-          <SiteHeader />
+          <HideOnAdmin>
+            <SiteHeader />
+          </HideOnAdmin>
           {children}
-          <SiteFooter />
+          <HideOnAdmin>
+            <SiteFooter />
+          </HideOnAdmin>
         </SmoothScrollProvider>
       </body>
     </html>
