@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Noto_Serif_Gurmukhi } from "next/font/google";
 import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
+import { LanguageProvider } from "@/components/language-provider";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
@@ -38,11 +39,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.variable} ${gurmukhi.variable}`}>
-        <SmoothScrollProvider>
-          <SiteHeader />
-          {children}
-          <SiteFooter />
-        </SmoothScrollProvider>
+        <LanguageProvider>
+          <SmoothScrollProvider>
+            <SiteHeader />
+            {children}
+            <SiteFooter />
+          </SmoothScrollProvider>
+        </LanguageProvider>
       </body>
     </html>
   );
