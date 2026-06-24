@@ -1,5 +1,8 @@
 import { HandHeart, ShieldCheck } from "lucide-react";
 import { DonationForm } from "@/components/donation-form";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { RelatedLinks } from "@/components/related-links";
+import { PageCTA } from "@/components/page-cta";
 import { funds } from "@/lib/site-data";
 
 export default function DonatePage() {
@@ -14,6 +17,8 @@ export default function DonatePage() {
           </p>
         </div>
       </section>
+
+      <Breadcrumbs path="/donate" />
 
       <section className="content-section">
         <article className="donation-section panel">
@@ -58,6 +63,14 @@ export default function DonatePage() {
           </ul>
         </article>
       </section>
+
+      <RelatedLinks path="/donate" />
+      <PageCTA
+        title="More Ways to Take Part"
+        body="Book a path or kirtan, or learn the sacred history of the asthaan your Dasvandh helps preserve."
+        primary={{ href: "/services-booking", label: "Book a Service" }}
+        secondary={{ href: "/history", label: "Read the History" }}
+      />
     </main>
   );
 }

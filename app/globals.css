@@ -48,16 +48,81 @@ textarea {
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 30;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
   min-height: 92px;
   padding: 18px clamp(18px, 5vw, 72px);
-  background: rgba(255, 250, 240, 0.96);
-  border-bottom: 1px solid rgba(234, 216, 189, 0.85);
+  background: rgba(255, 250, 240, 0.9);
+  border-bottom: 1px solid transparent;
   backdrop-filter: blur(14px);
+  transition: min-height 220ms ease, background 220ms ease, box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+/* Once scrolled, the sticky bar tightens and lifts off the page so the
+   menu stays clean at the very top but clearly readable while scrolling. */
+.site-header.scrolled {
+  min-height: 74px;
+  background: rgba(255, 250, 240, 0.97);
+  border-bottom-color: rgba(234, 216, 189, 0.9);
+  box-shadow: 0 12px 30px rgba(7, 59, 120, 0.08);
+}
+
+.menu-toggle {
+  display: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(7, 59, 120, 0.22);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--blue);
+  cursor: pointer;
+}
+
+.mobile-nav {
+  display: none;
+}
+
+.mobile-nav.open {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 29;
+  display: grid;
+  gap: 4px;
+  padding: 12px clamp(16px, 5vw, 72px) 20px;
+  background: rgba(255, 250, 240, 0.98);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 22px 40px rgba(7, 59, 120, 0.12);
+  backdrop-filter: blur(14px);
+}
+
+.mobile-nav-link {
+  padding: 13px 12px;
+  border-radius: var(--radius);
+  color: var(--blue);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.mobile-nav-link.active {
+  background: rgba(7, 59, 120, 0.08);
+  color: var(--saffron);
+}
+
+.mobile-donate {
+  margin-top: 6px;
+  padding: 14px 12px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  color: #2a1b05;
+  font-weight: 900;
+  text-align: center;
 }
 
 .brand,
@@ -1011,6 +1076,143 @@ td {
   background-position: 92% 50%;
 }
 
+.breadcrumbs {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 22px 24px 0;
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.breadcrumbs a {
+  color: var(--blue);
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumbs .crumb-sep {
+  display: inline-flex;
+  color: var(--border);
+}
+
+.breadcrumbs li[aria-current="page"] {
+  color: var(--ink);
+}
+
+.related-section {
+  padding-top: 34px;
+  padding-bottom: 8px;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.related-card {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 22px;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.related-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--saffron);
+  box-shadow: 0 18px 40px rgba(7, 59, 120, 0.12);
+}
+
+.related-card strong {
+  color: var(--blue);
+  font-size: 17px;
+}
+
+.related-card span {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.related-card em {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: var(--saffron);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.cta-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 36px;
+  padding: 34px clamp(24px, 4vw, 46px);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--blue-deep), #08539d);
+  color: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.cta-band h2 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 32px);
+}
+
+.cta-band p {
+  max-width: 560px;
+  margin: 10px 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.6;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cta-primary,
+.cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  font-weight: 900;
+}
+
+.cta-primary {
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  color: #2a1b05;
+  box-shadow: 0 10px 26px rgba(235, 163, 19, 0.28);
+}
+
+.cta-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--paper);
+}
+
 .footer {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr;
@@ -1128,16 +1330,19 @@ td {
 
 @media (max-width: 1040px) {
   .site-header {
-    align-items: flex-start;
-    flex-wrap: wrap;
+    position: sticky;
   }
 
   .nav-links {
-    order: 3;
-    width: 100%;
-    overflow-x: auto;
-    gap: 18px;
-    padding-bottom: 4px;
+    display: none;
+  }
+
+  .menu-toggle {
+    display: grid;
+  }
+
+  .related-grid {
+    grid-template-columns: 1fr 1fr;
   }
 
   .quick-actions,
@@ -1252,8 +1457,14 @@ td {
   .instagram-grid,
   .value-grid,
   .service-grid,
-  .gallery-grid {
+  .gallery-grid,
+  .related-grid {
     grid-template-columns: 1fr;
+  }
+
+  .cta-band {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .instagram-grid .instagram-tile {

@@ -1,5 +1,8 @@
 import { Clock3, Soup } from "lucide-react";
 import { HukamnamaCard } from "@/components/hukamnama-card";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { RelatedLinks } from "@/components/related-links";
+import { PageCTA } from "@/components/page-cta";
 import { maryadaRows, schedule, visitorGuidelines } from "@/lib/site-data";
 
 export default function DailySchedulePage() {
@@ -14,6 +17,8 @@ export default function DailySchedulePage() {
           </p>
         </div>
       </section>
+
+      <Breadcrumbs path="/daily-schedule" />
 
       <section id="hukamnama" className="content-section">
         <HukamnamaCard />
@@ -77,6 +82,12 @@ export default function DailySchedulePage() {
           </table>
         </div>
       </section>
+
+      <RelatedLinks path="/daily-schedule" />
+      <PageCTA
+        title="Sponsor a Path or Langar Sewa"
+        body="Reserve an Akhand Path, Sukhmani Sahib Path, or langar sewa date, or contribute Dasvandh toward daily seva."
+      />
     </main>
   );
 }

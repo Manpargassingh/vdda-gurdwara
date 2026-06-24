@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, EyeOff, HandHeart, Landmark, ShieldCheck } from "lucide-react";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { RelatedLinks } from "@/components/related-links";
+import { PageCTA } from "@/components/page-cta";
 
 const values = [
   {
@@ -28,6 +31,8 @@ export default function HistoryPage() {
           </p>
         </div>
       </section>
+
+      <Breadcrumbs path="/history" />
 
       <section className="content-section two-column">
         <article className="panel story-panel">
@@ -106,6 +111,9 @@ export default function HistoryPage() {
           </Link>
         </article>
       </section>
+
+      <RelatedLinks path="/history" />
+      <PageCTA />
     </main>
   );
 }

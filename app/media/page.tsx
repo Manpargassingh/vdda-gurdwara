@@ -6,6 +6,9 @@ import {
   CardHoverRevealMain
 } from "@/components/ui/card-hover-reveal";
 import { LiquidGlassCard } from "@/components/ui/liquid-glass";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { RelatedLinks } from "@/components/related-links";
+import { PageCTA } from "@/components/page-cta";
 
 const albums = ["Gurpurab Celebrations", "Architecture", "Youth Camps", "Nagar Kirtan"];
 
@@ -21,6 +24,8 @@ export default function MediaPage() {
           </p>
         </div>
       </section>
+
+      <Breadcrumbs path="/media" />
 
       <section className="content-section two-column">
         <LiquidGlassCard className="panel live-panel" blurIntensity="sm">
@@ -77,6 +82,9 @@ export default function MediaPage() {
           </ul>
         </article>
       </section>
+
+      <RelatedLinks path="/media" />
+      <PageCTA />
     </main>
   );
 }

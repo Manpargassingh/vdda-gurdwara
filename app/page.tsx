@@ -8,6 +8,8 @@ import {
   CardHoverRevealMain
 } from "@/components/ui/card-hover-reveal";
 import { LiquidGlassCard } from "@/components/ui/liquid-glass";
+import { RelatedLinks } from "@/components/related-links";
+import { PageCTA } from "@/components/page-cta";
 import { events, quickActions, schedule } from "@/lib/site-data";
 
 export default function HomePage() {
@@ -158,6 +160,9 @@ export default function HomePage() {
           )}
         </div>
       </section>
+
+      <RelatedLinks path="/" heading="Explore the Website" />
+      <PageCTA />
     </main>
   );
 }
