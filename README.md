@@ -1,6 +1,6 @@
-# Gurdwara Shri Charan Kanwal Sahib
+# Gurdwara Charan Kanwal Sahib Patshahi Chhevin
 
-Modern website for Gurdwara Shri Charan Kanwal Sahib, Basti Sheikh, Jalandhar City, Punjab, India.
+Modern website for Gurdwara Charan Kanwal Sahib Patshahi Chhevin, Basti Sheikh, Jalandhar City, Punjab, India.
 
 ## Stack
 

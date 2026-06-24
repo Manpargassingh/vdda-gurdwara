@@ -11,7 +11,7 @@ export function SiteFooter() {
       <div>
         <div className="footer-brand">
           <span className="brand-mark">ੴ</span>
-          <h2>Gurdwara Charan Kanwal Sahib</h2>
+          <h2>Gurdwara Charan Kanwal Sahib Patshahi Chhevin</h2>
         </div>
         <p>
           Basti Sheikh, Jalandhar City, Punjab, India. Related to Sri Guru

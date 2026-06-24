@@ -29,7 +29,7 @@ export default function ContactPage() {
           <p>Basti Sheikh, Jalandhar City, Punjab, India</p>
           <div className="map-frame">
             <iframe
-              title="Gurdwara Charan Kanwal Sahib map"
+              title="Gurdwara Charan Kanwal Sahib Patshahi Chhevin map"
               src="https://www.google.com/maps?q=Gurdwara%20Charan%20Kanwal%20Sahib%20Basti%20Sheikh%20Jalandhar%20City%20Punjab%20India&output=embed"
               loading="lazy"
             />
