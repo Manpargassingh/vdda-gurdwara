@@ -1179,9 +1179,14 @@ td {
     font-size: 32px;
   }
 
-  .brand small,
-  .language-toggle {
+  .brand small {
     display: none;
+  }
+
+  .language-toggle button {
+    min-width: 0;
+    padding: 9px 11px;
+    font-size: 13px;
   }
 
   .donate-link {
