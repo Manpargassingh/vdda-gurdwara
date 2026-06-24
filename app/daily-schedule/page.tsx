@@ -1,8 +1,17 @@
 import { Clock3, Soup } from "lucide-react";
 import { HukamnamaCard } from "@/components/hukamnama-card";
-import { maryadaRows, schedule, visitorGuidelines } from "@/lib/site-data";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { RelatedLinks } from "@/components/related-links";
+import { PageCTA } from "@/components/page-cta";
+import { getLangarInfo, getScheduleTuples } from "@/lib/content";
+import { maryadaRows, visitorGuidelines } from "@/lib/site-data";
 
-export default function DailySchedulePage() {
+// Refresh admin-managed content (Hukamnama, schedule, langar notice) often.
+export const revalidate = 60;
+
+export default async function DailySchedulePage() {
+  const [schedule, langarInfo] = await Promise.all([getScheduleTuples(), getLangarInfo()]);
+
   return (
     <main>
       <section className="page-hero">
@@ -14,6 +23,8 @@ export default function DailySchedulePage() {
           </p>
         </div>
       </section>
+
+      <Breadcrumbs path="/daily-schedule" />
 
       <section id="hukamnama" className="content-section">
         <HukamnamaCard />
@@ -42,10 +53,7 @@ export default function DailySchedulePage() {
             <Soup aria-hidden="true" />
             <h2>Langar Information</h2>
           </div>
-          <p>
-            Langar is free and open to all. Operating hours and special
-            Gurpurab timings should be maintained by the committee from the CMS.
-          </p>
+          <p>{langarInfo}</p>
           <ul className="check-list">
             {visitorGuidelines.map((item) => (
               <li key={item}>{item}</li>
@@ -77,6 +85,12 @@ export default function DailySchedulePage() {
           </table>
         </div>
       </section>
+
+      <RelatedLinks path="/daily-schedule" />
+      <PageCTA
+        title="Sponsor a Path or Langar Sewa"
+        body="Reserve an Akhand Path, Sukhmani Sahib Path, or langar sewa date, or contribute Dasvandh toward daily seva."
+      />
     </main>
   );
 }

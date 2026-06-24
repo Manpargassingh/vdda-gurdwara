@@ -1,5 +1,8 @@
 import { CalendarDays, HeartHandshake, Soup, Users } from "lucide-react";
 import { BookingForm } from "@/components/booking-form";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { RelatedLinks } from "@/components/related-links";
+import { PageCTA } from "@/components/page-cta";
 
 const services = [
   {
@@ -31,6 +34,8 @@ export default function ServicesBookingPage() {
           </p>
         </div>
       </section>
+
+      <Breadcrumbs path="/services-booking" />
 
       <section className="content-section">
         <div className="service-grid">
@@ -64,6 +69,14 @@ export default function ServicesBookingPage() {
           <BookingForm />
         </article>
       </section>
+
+      <RelatedLinks path="/services-booking" />
+      <PageCTA
+        title="Support the Asthaan with Dasvandh"
+        body="Your contribution sustains langar, the historic building, and youth and education programs."
+        primary={{ href: "/donate", label: "Donate Now" }}
+        secondary={{ href: "/contact", label: "Contact Us" }}
+      />
     </main>
   );
 }

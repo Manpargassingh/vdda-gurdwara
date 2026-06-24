@@ -10,6 +10,53 @@ export const navItems = [
   { label: "Contact", href: "/contact" }
 ];
 
+// Canonical label + short blurb for every page. Used by breadcrumbs,
+// the "Explore more" cross-link web, and the pre-footer CTA so the whole
+// site shares one source of truth for its internal-linking structure.
+export const pageBlurbs: Record<string, { label: string; blurb: string }> = {
+  "/": {
+    label: "Home",
+    blurb: "Daily Hukamnama, today's schedule, and quick seva actions."
+  },
+  "/history": {
+    label: "History & About",
+    blurb: "The sacred story of Charan Kanwal and the devotion of Sheikh Darvesh."
+  },
+  "/daily-schedule": {
+    label: "Daily Schedule",
+    blurb: "Maryada timings, Hukamnama, and langar information for visitors."
+  },
+  "/services-booking": {
+    label: "Services & Booking",
+    blurb: "Request Anand Karaj, Akhand Path, Kirtan Darbar, or langar sewa online."
+  },
+  "/media": {
+    label: "Media & Gallery",
+    blurb: "Live diwans, photo albums, and downloadable Gurbani resources."
+  },
+  "/donate": {
+    label: "Donate · Dasvandh",
+    blurb: "Support langar, historic maintenance, and community programs."
+  },
+  "/contact": {
+    label: "Contact & Visit",
+    blurb: "Directions, visitor guidelines, parking, transit, and inquiries."
+  }
+};
+
+// The internal-link graph. Each page points to several related pages so
+// every page is reachable from many others (a dense "multi-backlink"
+// structure that helps both visitors and search engines).
+export const relatedMap: Record<string, string[]> = {
+  "/": ["/history", "/daily-schedule", "/services-booking", "/donate"],
+  "/history": ["/daily-schedule", "/services-booking", "/media", "/contact"],
+  "/daily-schedule": ["/history", "/services-booking", "/media", "/contact"],
+  "/services-booking": ["/daily-schedule", "/donate", "/contact", "/history"],
+  "/media": ["/history", "/daily-schedule", "/services-booking", "/contact"],
+  "/donate": ["/services-booking", "/history", "/daily-schedule", "/contact"],
+  "/contact": ["/daily-schedule", "/services-booking", "/history", "/donate"]
+};
+
 export const schedule = [
   ["04:00 AM", "ਅੰਮ੍ਰਿਤ ਵੇਲਾ", "Amrit Vela"],
   ["05:00 AM", "ਆਸਾ ਦੀ ਵਾਰ", "Asa Di Vaar"],

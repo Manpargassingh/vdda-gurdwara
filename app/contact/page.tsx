@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { CheckCircle2, MapPin, TrainFront } from "lucide-react";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { RelatedLinks } from "@/components/related-links";
+import { PageCTA } from "@/components/page-cta";
 import { visitorGuidelines } from "@/lib/site-data";
 
 export default function ContactPage() {
@@ -19,6 +22,8 @@ export default function ContactPage() {
           </p>
         </div>
       </section>
+
+      <Breadcrumbs path="/contact" />
 
       <section className="content-section two-column">
         <article className="panel">
@@ -77,6 +82,14 @@ export default function ContactPage() {
           </p>
         </article>
       </section>
+
+      <RelatedLinks path="/contact" />
+      <PageCTA
+        title="Plan Your Visit & Seva"
+        body="Review the daily schedule before you arrive, or book a path, kirtan, or langar sewa in advance."
+        primary={{ href: "/daily-schedule", label: "View Schedule" }}
+        secondary={{ href: "/services-booking", label: "Book a Service" }}
+      />
     </main>
   );
 }

@@ -8,9 +8,17 @@ import {
   CardHoverRevealMain
 } from "@/components/ui/card-hover-reveal";
 import { LiquidGlassCard } from "@/components/ui/liquid-glass";
-import { events, quickActions, schedule } from "@/lib/site-data";
+import { RelatedLinks } from "@/components/related-links";
+import { PageCTA } from "@/components/page-cta";
+import { getScheduleTuples } from "@/lib/content";
+import { events, quickActions } from "@/lib/site-data";
 
-export default function HomePage() {
+// Keep the Hukamnama and schedule preview fresh with admin updates.
+export const revalidate = 60;
+
+export default async function HomePage() {
+  const schedule = await getScheduleTuples();
+
   return (
     <main>
       <section id="home" className="hero">
@@ -158,6 +166,9 @@ export default function HomePage() {
           )}
         </div>
       </section>
+
+      <RelatedLinks path="/" heading="Explore the Website" />
+      <PageCTA />
     </main>
   );
 }

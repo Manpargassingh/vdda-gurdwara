@@ -3,6 +3,7 @@ import { Inter, Noto_Serif_Gurmukhi } from "next/font/google";
 import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { HideOnAdmin } from "@/components/chrome-guard";
 import "./globals.css";
 
 const inter = Inter({
@@ -30,6 +31,31 @@ export const metadata: Metadata = {
   }
 };
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+// Structured data describing the asthaan, so search engines understand the
+// site as a single place of worship with its key sections linked together.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "PlaceOfWorship",
+  name: "Gurdwara Charan Kanwal Sahib",
+  description:
+    "Historic Sikh Gurdwara in Basti Sheikh, Jalandhar City, related to Sri Guru Hargobind Sahib Ji and the devotion of Sheikh Darvesh.",
+  url: siteUrl,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Jalandhar City",
+    addressRegion: "Punjab",
+    addressCountry: "IN",
+    streetAddress: "Basti Sheikh"
+  },
+  hasMap: `${siteUrl}/contact`,
+  potentialAction: {
+    "@type": "ReserveAction",
+    target: `${siteUrl}/services-booking`
+  }
+};
+
 export default function RootLayout({
   children
 }: Readonly<{
@@ -38,10 +64,18 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.variable} ${gurmukhi.variable}`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <SmoothScrollProvider>
-          <SiteHeader />
+          <HideOnAdmin>
+            <SiteHeader />
+          </HideOnAdmin>
           {children}
-          <SiteFooter />
+          <HideOnAdmin>
+            <SiteFooter />
+          </HideOnAdmin>
         </SmoothScrollProvider>
       </body>
     </html>
